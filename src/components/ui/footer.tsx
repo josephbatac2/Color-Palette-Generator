@@ -104,7 +104,7 @@ export const Footer: React.FC<FooterProps> = ({ variant = 'full', className = ''
               <img
                 src="/logo.png"
                 alt="Color Palette Generator home"
-                className="w-16 h-16 transition-transform hover:scale-105"
+                className="w-20 h-20 transition-transform hover:scale-105 drop-shadow-[0_0_18px_rgba(255,255,255,0.45)]"
               />
             </a>
             <span className={`text-xs font-roboto ${headingText}`}>Color Palette Generator</span>

@@ -190,7 +190,7 @@ export const ColorPaletteGenerator: React.FC = () => {
           <div className="flex items-center justify-between h-28 py-4">
             {/* Logo - Left */}
             <a href="/" title="Color Palette Generator" className="flex flex-col items-center gap-1 flex-shrink-0 group">
-              <img src="/logo.png" alt="Color Palette Generator" className="w-16 h-16 transition-transform group-hover:scale-105" />
+              <img src="/logo.png" alt="Color Palette Generator" className="w-20 h-20 transition-transform group-hover:scale-105 drop-shadow-[0_0_18px_rgba(45,212,191,0.55)]" />
               <span className={`text-xs font-roboto leading-tight ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>Color Palette Generator</span>
             </a>
 
