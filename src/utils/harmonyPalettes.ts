@@ -29,7 +29,9 @@ type HarmonyType =
   | 'split-complementary'
   | 'triadic'
   | 'tetradic'
-  | 'square';
+  | 'square'
+  | 'compound'
+  | 'accented-analogous';
 
 interface HarmonyRecipe {
   type: HarmonyType;
@@ -96,6 +98,22 @@ const recipes: HarmonyRecipe[] = [
     hueRange: [0, 360],
     satRange: [50, 90],
     lightRange: [30, 70],
+  },
+  {
+    type: 'compound',
+    baseSeed: 58000,
+    namePrefixes: ['Compound', 'Alloy', 'Fusion', 'Blend-Pair', 'Twist', 'Tandem'],
+    hueRange: [0, 360],
+    satRange: [45, 85],
+    lightRange: [30, 75],
+  },
+  {
+    type: 'accented-analogous',
+    baseSeed: 59000,
+    namePrefixes: ['Accent', 'Pop', 'Highlight', 'Spark', 'Emphasis', 'Beacon'],
+    hueRange: [0, 360],
+    satRange: [45, 90],
+    lightRange: [30, 80],
   },
 ];
 
@@ -181,6 +199,34 @@ function generateHarmonyPalette(recipe: HarmonyRecipe, index: number): HarmonyPa
       wrapHue(baseHue + 180),
       wrapHue(baseHue + 270),
       baseHue,
+    ];
+    for (let i = 0; i < 5; i++) {
+      const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
+      const l = lerp(recipe.lightRange[1], recipe.lightRange[0], i / 4);
+      colors.push(ColorUtils.createColor(hues[i], s, l));
+    }
+  } else if (recipe.type === 'compound') {
+    const compH = wrapHue(baseHue + 180);
+    const hues = [
+      baseHue,
+      compH,
+      wrapHue(compH + 30),
+      wrapHue(compH - 30),
+      baseHue,
+    ];
+    for (let i = 0; i < 5; i++) {
+      const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
+      const l = lerp(recipe.lightRange[1], recipe.lightRange[0], i / 4);
+      colors.push(ColorUtils.createColor(hues[i], s, l));
+    }
+  } else if (recipe.type === 'accented-analogous') {
+    const compH = wrapHue(baseHue + 180);
+    const hues = [
+      baseHue,
+      wrapHue(baseHue + 30),
+      wrapHue(baseHue - 30),
+      compH,
+      compH,
     ];
     for (let i = 0; i < 5; i++) {
       const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());

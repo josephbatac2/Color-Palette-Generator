@@ -44,6 +44,8 @@ const recipes: CategoryRecipe[] = [
   { categoryId: 'split-complementary', baseSeed: 16000, namePrefixes: ['Split', 'Wedge', 'Fork', 'Diverge', 'Branch', 'Y-Split'], hueRange: [0, 360], hueSpan: 0, satRange: [50, 85], lightRange: [35, 70], mono: false },
   { categoryId: 'tetradic', baseSeed: 17000, namePrefixes: ['Tetrad', 'Quad', 'Rectangle', 'Four-Way', 'Cross', 'Compass'], hueRange: [0, 360], hueSpan: 0, satRange: [50, 85], lightRange: [35, 70], mono: false },
   { categoryId: 'square', baseSeed: 18000, namePrefixes: ['Square', 'Diamond', 'Right-Angle', 'Cardinal', 'Four-Point', 'Quadra'], hueRange: [0, 360], hueSpan: 0, satRange: [50, 85], lightRange: [35, 70], mono: false },
+  { categoryId: 'compound', baseSeed: 26000, namePrefixes: ['Compound', 'Alloy', 'Fusion', 'Twist', 'Tandem', 'Blend-Pair'], hueRange: [0, 360], hueSpan: 0, satRange: [45, 85], lightRange: [35, 75], mono: false },
+  { categoryId: 'accented-analogous', baseSeed: 27000, namePrefixes: ['Accent', 'Pop', 'Highlight', 'Spark', 'Emphasis', 'Beacon'], hueRange: [0, 360], hueSpan: 0, satRange: [45, 90], lightRange: [35, 80], mono: false },
   { categoryId: 'valentines', baseSeed: 19000, namePrefixes: ['Cupid', 'Heart', 'Romance', 'Adore', 'Devotion', 'Sweetheart'], hueRange: [330, 360], hueSpan: 10, satRange: [50, 95], lightRange: [40, 80], mono: false },
   { categoryId: 'mothersday', baseSeed: 20000, namePrefixes: ['Bloom', 'Nurture', 'Gentle', 'Blossom', 'Tender', 'Petal'], hueRange: [300, 360], hueSpan: 20, satRange: [40, 80], lightRange: [50, 85], mono: false },
   { categoryId: 'stpatricks', baseSeed: 21000, namePrefixes: ['Clover', 'Emerald', 'Lucky', 'Leprechaun', 'Shamrock', 'Gold'], hueRange: [100, 160], hueSpan: 10, satRange: [50, 95], lightRange: [30, 75], mono: false },
@@ -103,6 +105,22 @@ function generatePalette(recipe: CategoryRecipe, index: number): CuratedPalette 
     }
   } else if (recipe.categoryId === 'square') {
     const hues = [baseHue, wrapHue(baseHue + 90), wrapHue(baseHue + 180), wrapHue(baseHue + 270), baseHue];
+    for (let i = 0; i < 5; i++) {
+      const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
+      const l = lerp(recipe.lightRange[1], recipe.lightRange[0], i / 4);
+      colors.push(ColorUtils.createColor(hues[i], s, l));
+    }
+  } else if (recipe.categoryId === 'compound') {
+    const compH = wrapHue(baseHue + 180);
+    const hues = [baseHue, compH, wrapHue(compH + 30), wrapHue(compH - 30), baseHue];
+    for (let i = 0; i < 5; i++) {
+      const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
+      const l = lerp(recipe.lightRange[1], recipe.lightRange[0], i / 4);
+      colors.push(ColorUtils.createColor(hues[i], s, l));
+    }
+  } else if (recipe.categoryId === 'accented-analogous') {
+    const compH = wrapHue(baseHue + 180);
+    const hues = [baseHue, wrapHue(baseHue + 30), wrapHue(baseHue - 30), compH, compH];
     for (let i = 0; i < 5; i++) {
       const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
       const l = lerp(recipe.lightRange[1], recipe.lightRange[0], i / 4);

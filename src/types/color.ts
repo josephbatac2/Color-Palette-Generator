@@ -24,7 +24,9 @@ export type ColorHarmony =
   | 'split-complementary'
   | 'triadic'
   | 'tetradic'
-  | 'square';
+  | 'square'
+  | 'compound'
+  | 'accented-analogous';
 
 export interface ContrastRatio {
   ratio: number;

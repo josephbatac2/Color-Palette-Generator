@@ -52,6 +52,18 @@ const harmonies: { value: ColorHarmony; label: string; description: string; icon
     description: 'Four colors evenly spaced 90° apart on the wheel for a balanced, vibrant set',
     icon: '◇',
   },
+  {
+    value: 'compound',
+    label: 'Compound',
+    description: 'Base, its opposite, and two neighbors of that opposite — rich contrast with a natural feel',
+    icon: '◆',
+  },
+  {
+    value: 'accented-analogous',
+    label: 'Accented Analogous',
+    description: 'Neighboring colors with one opposite accent for a calm palette with a bold pop',
+    icon: '●◐',
+  },
 ];
 
 export const HarmonySelector: React.FC<HarmonySelectorProps> = ({

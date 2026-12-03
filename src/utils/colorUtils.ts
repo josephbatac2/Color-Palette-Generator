@@ -198,6 +198,26 @@ export class ColorUtils {
         colors.push(this.createColor(h, s, Math.max(10, l - 20)));
         break;
       }
+
+      case 'compound': {
+        const compH = (h + 180) % 360;
+        const h1 = (compH + 30) % 360;
+        const h2 = (compH - 30 + 360) % 360;
+        colors.push(this.createColor(compH, s, l));
+        colors.push(this.createColor(h1, s, Math.max(10, l - 15)));
+        colors.push(this.createColor(h2, s, Math.min(90, l + 10)));
+        colors.push(this.createColor(h, s, Math.max(10, l - 25)));
+        break;
+      }
+
+      case 'accented-analogous': {
+        const compH = (h + 180) % 360;
+        colors.push(this.createColor((h + 30) % 360, s, l));
+        colors.push(this.createColor(compH, s, Math.min(90, l + 10)));
+        colors.push(this.createColor((h - 30 + 360) % 360, s, Math.max(10, l - 15)));
+        colors.push(this.createColor(h, s, Math.max(10, l - 20)));
+        break;
+      }
     }
 
     return colors;

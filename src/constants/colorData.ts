@@ -51,7 +51,9 @@ export const HARMONY_TYPES: HarmonyType[] = [
   { name: "Split-Complementary", type: "split-complementary" },
   { name: "Triadic", type: "triadic" },
   { name: "Tetradic", type: "tetradic" },
-  { name: "Square", type: "square" }
+  { name: "Square", type: "square" },
+  { name: "Compound", type: "compound" },
+  { name: "Accented Analogous", type: "accented-analogous" }
 ];
 
 export const VISION_TYPES: VisionType[] = [

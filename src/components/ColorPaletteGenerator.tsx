@@ -265,6 +265,8 @@ export const ColorPaletteGenerator: React.FC = () => {
                       { value: 'triadic', label: 'Triadic' },
                       { value: 'tetradic', label: 'Tetradic' },
                       { value: 'split-complementary', label: 'Split Comp.' },
+                      { value: 'compound', label: 'Compound' },
+                      { value: 'accented-analogous', label: 'Accented Analogous' },
                     ].map((harmony) => (
                       <Button
                         key={harmony.value}
