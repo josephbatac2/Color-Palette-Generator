@@ -7,7 +7,7 @@ import { PaletteLightbox } from './palette-lightbox';
 import { ScrollArea } from './scroll-area';
 import { Palette, Eye } from 'lucide-react';
 import { generateAllPalettes } from '../../utils/paletteGenerator';
-import { generateAllHarmonyPalettes } from '../../utils/harmonyPalettes';
+import { generateAllHarmonyPalettes, generateCompoundPalettes, generateAccentedAnalogousPalettes } from '../../utils/harmonyPalettes';
 import { Badge } from './badge';
 import { usePaletteViews, makePaletteKey } from '../../hooks/usePaletteViews';
 
@@ -184,6 +184,18 @@ const categories = [
     id: 'monochromatic',
     name: 'Monochromatic',
     color: 'linear-gradient(135deg, #3b82f6 0%, #93c5fd 50%, #dbeafe 100%)',
+    textColor: 'text-white'
+  },
+  {
+    id: 'compound',
+    name: 'Compound',
+    color: 'linear-gradient(135deg, #e05661 0%, #6a89cc 50%, #82ccdd 100%)',
+    textColor: 'text-white'
+  },
+  {
+    id: 'accented-analogous',
+    name: 'Accented Analogous',
+    color: 'linear-gradient(135deg, #38ada9 0%, #786fa6 50%, #e55039 100%)',
     textColor: 'text-white'
   }
 ];
@@ -63012,7 +63024,9 @@ const newAdditionPalettes: (Omit<ColorPalette, 'id' | 'createdAt'> & { category:
 // Merge all palettes
 const generatedPalettes = generateAllPalettes(85);
 const harmonyPalettes = generateAllHarmonyPalettes(150);
-const allPalettes = [...curatedPalettes, ...complementaryPalettes, ...holidayPalettes, ...blackswhitesPalettes, ...analogousPalettes, ...tealorangePalettes, ...triadicPalettes, ...analogousSchemePalettes, ...splitComplementaryPalettes, ...tetradicPalettes, ...squarePalettes, ...valentinesPalettes, ...mothersDayPalettes, ...stpatricksPalettes, ...fathersDayPalettes, ...summerVibesPalettes, ...springCleanPalettes, ...technoSynthPalettes, ...newAdditionPalettes, ...harmonyPalettes, ...generatedPalettes];
+const compoundPalettes = generateCompoundPalettes(30);
+const accentedAnalogousPalettes = generateAccentedAnalogousPalettes(30);
+const allPalettes = [...curatedPalettes, ...complementaryPalettes, ...holidayPalettes, ...blackswhitesPalettes, ...analogousPalettes, ...tealorangePalettes, ...triadicPalettes, ...analogousSchemePalettes, ...splitComplementaryPalettes, ...tetradicPalettes, ...squarePalettes, ...valentinesPalettes, ...mothersDayPalettes, ...stpatricksPalettes, ...fathersDayPalettes, ...summerVibesPalettes, ...springCleanPalettes, ...technoSynthPalettes, ...newAdditionPalettes, ...compoundPalettes, ...accentedAnalogousPalettes, ...harmonyPalettes, ...generatedPalettes];
 
 export const CuratedPalettes: React.FC<CuratedPalettesProps> = ({
   onPaletteSelect,
@@ -63131,6 +63145,8 @@ export const CuratedPalettes: React.FC<CuratedPalettesProps> = ({
                       if (category.id === 'springclean') return palette.category === 'springclean';
                       if (category.id === 'technosynth') return palette.category === 'technosynth';
                       if (category.id === 'monochromatic') return palette.category === 'monochromatic';
+                      if (category.id === 'compound') return palette.category === 'compound';
+                      if (category.id === 'accented-analogous') return palette.category === 'accented-analogous';
                       return false;
                     }).length;
                     return count;

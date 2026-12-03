@@ -261,3 +261,41 @@ export function getHarmonyCategoryCounts(countPerType = 50): Record<string, numb
   }
   return counts;
 }
+
+const compoundNames = [
+  'Alloy', 'Fusion', 'Twist', 'Tandem', 'Crosscurrent', 'Intersect', 'Coupling',
+  'Bridge', 'Offset', 'Knot', 'Weave', 'Meridian', 'Junction', 'Relay', 'Pivot',
+  'Nexus', 'Zigzag', 'Ratchet', 'Clutch', 'Cam', 'Crank', 'Lever', 'Fulcrum',
+  'Gimbal', 'Helix', 'Torque', 'Sprocket', 'Pinion', 'Bevel', 'Girder',
+];
+
+const accentedAnalogousNames = [
+  'Pop', 'Spark', 'Beacon', 'Flare', 'Glint', 'Zest', 'Punch', 'Vivid', 'Pulse',
+  'Flash', 'Jazz', 'Fizz', 'Sizzle', 'Gleam', 'Shimmer', 'Highlight', 'Emphasis',
+  'Spotlight', 'Zing', 'Dash', 'Kicker', 'Booster', 'Bright', 'Chip', 'Fleck',
+  'Tinge', 'Tint', 'Wash', 'Halo', 'Accent',
+];
+
+export function generateCompoundPalettes(count = 30): HarmonyPalette[] {
+  const recipe: HarmonyRecipe = {
+    type: 'compound',
+    baseSeed: 68000,
+    namePrefixes: compoundNames,
+    hueRange: [0, 360],
+    satRange: [45, 85],
+    lightRange: [30, 75],
+  };
+  return Array.from({ length: count }, (_, i) => generateHarmonyPalette(recipe, i));
+}
+
+export function generateAccentedAnalogousPalettes(count = 30): HarmonyPalette[] {
+  const recipe: HarmonyRecipe = {
+    type: 'accented-analogous',
+    baseSeed: 69000,
+    namePrefixes: accentedAnalogousNames,
+    hueRange: [0, 360],
+    satRange: [45, 90],
+    lightRange: [30, 80],
+  };
+  return Array.from({ length: count }, (_, i) => generateHarmonyPalette(recipe, i));
+}
