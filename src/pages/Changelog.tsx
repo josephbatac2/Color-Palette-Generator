@@ -34,6 +34,46 @@ export const Changelog: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         </header>
 
         <main className="space-y-12">
+          {/* v1.7.0 - December 4, 2026 */}
+          <section id="v1.7.0">
+            <div className="mb-4">
+              <h2 className="text-2xl font-semibold text-white">v1.7.0</h2>
+              <time className="text-sm text-green-300 font-medium">December 4, 2026</time>
+            </div>
+            <ul className="space-y-3 text-gray-200">
+              <li className="flex gap-3">
+                <span className="text-green-400 mt-1">•</span>
+                <span>
+                  <strong className="text-white font-semibold">Two New Harmony Types:</strong> The palette generator now supports Compound and Accented Analogous harmonies. Compound blends a base color with its opposite plus two neighboring shades for rich, natural contrast. Accented Analogous pairs calm neighboring colors with one bold opposite accent for a striking pop.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-green-400 mt-1">•</span>
+                <span>
+                  <strong className="text-white font-semibold">60 New Curated Palettes:</strong> Added 30 hand-named palettes for each new harmony type, each with its own color-coded browse filter in the curated gallery.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-green-400 mt-1">•</span>
+                <span>
+                  <strong className="text-white font-semibold">Bigger, Glowing Logo:</strong> The logo across the landing page, app header, and footer is now larger with a soft luminous glow behind it for a more polished first impression.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-green-400 mt-1">•</span>
+                <span>
+                  <strong className="text-white font-semibold">Updated Attribution:</strong> Added a palette data acknowledgement to Kulay Canada in the footer on every page.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-green-400 mt-1">•</span>
+                <span>
+                  <strong className="text-white font-semibold">Updated Stats:</strong> The landing page now shows 9 harmony types, reflecting the expanded color theory engine.
+                </span>
+              </li>
+            </ul>
+          </section>
+
           {/* v1.6.0 - October 5, 2026 */}
           <section id="v1.6.0">
             <div className="mb-4">

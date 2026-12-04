@@ -3,5 +3,5 @@ Allow: /
 
 Sitemap: https://colourpalettes.techhive.net/sitemap.xml
 
-# Last updated: 2026-10-05
-# App version: 1.6.0
+# Last updated: 2026-12-04
+# App version: 1.7.0

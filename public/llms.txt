@@ -8,7 +8,7 @@ Color Palette Generator is a web application that helps designers and developers
 
 ## Key Features
 
-- Color palette generation with multiple harmony types
+- Color palette generation with multiple harmony types (monochromatic, analogous, complementary, split-complementary, triadic, tetradic, square, compound, accented-analogous)
 - Accessibility checker with WCAG AA/AAA contrast ratio validation
 - Color blindness simulator (protanopia, deuteranopia, tritanopia, achromatopsia)
 - Curated palette library with over 5,475 palettes across 25 categories
@@ -28,7 +28,7 @@ https://colourpalettes.techhive.net/
 
 ## Version
 
-1.6.0 (October 5, 2026)
+1.7.0 (December 4, 2026)
 
 ## RSS Feed
 

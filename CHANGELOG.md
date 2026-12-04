@@ -1,5 +1,118 @@
 # Internal Changelog
 
+## v1.7.0 - December 4, 2026
+### Checkpoint Scope
+- **Release Type**: Minor feature release — two new harmony types, 60 new curated palettes, logo glow polish, and Kulay.ca attribution.
+- **Primary Goal**: Expand the color theory engine from 7 to 9 harmony types (Compound, Accented Analogous), add browsable curated palettes for both, refresh the logo presentation, and add required attribution to Kulay Canada.
+
+### Technical Updates
+- **Harmony Type Definitions**: Added `'compound'` and `'accented-analogous'` to the `ColorHarmony` union type.
+  - Path: `src/types/color.ts`
+  - Important code:
+    ```typescript
+    export type ColorHarmony =
+      | 'monochromatic' | 'analogous' | 'complementary'
+      | 'split-complementary' | 'triadic' | 'tetradic' | 'square'
+      | 'compound' | 'accented-analogous';
+    ```
+
+- **Harmony Generation Logic**: Added two switch cases to `ColorUtils.generateHarmony`.
+  - Path: `src/utils/colorUtils.ts`
+  - `compound`: base hue, its complement (`h+180`), plus complement ±30° (`compH+30`, `compH-30`), with lightness variations (-15, +10, -25).
+  - `accented-analogous`: base ±30° neighbors plus the complement (`h+180`) at +10 lightness as accent, plus base at -20 lightness.
+  - Important code:
+    ```typescript
+    case 'compound': {
+      const compH = (h + 180) % 360;
+      const h1 = (compH + 30) % 360;
+      const h2 = (compH - 30 + 360) % 360;
+      colors.push(this.createColor(compH, s, l));
+      colors.push(this.createColor(h1, s, Math.max(10, l - 15)));
+      colors.push(this.createColor(h2, s, Math.min(90, l + 10)));
+      colors.push(this.createColor(h, s, Math.max(10, l - 25)));
+      break;
+    }
+    ```
+
+- **Harmony Constants**: Appended both types to `HARMONY_TYPES` so the landing page stat auto-updates to 9.
+  - Path: `src/constants/colorData.ts`
+
+- **Harmony Selector UI**: Added Compound and Accented Analogous entries with descriptions and icons (`◆`, `●◐`).
+  - Path: `src/components/ui/harmony-selector.tsx`
+
+- **Generator Quick-Pick Buttons**: Added `{ value: 'compound', label: 'Compound' }` and `{ value: 'accented-analogous', label: 'Accented Analogous' }` to the grid of harmony buttons in the Generator tab.
+  - Path: `src/components/ColorPaletteGenerator.tsx` (~line 267)
+
+- **Harmony Palette Recipes**: Added `compound` (baseSeed 58000) and `accented-analogous` (baseSeed 59000) recipes plus 5-color generation branches to `generateHarmonyPalette`.
+  - Path: `src/utils/harmonyPalettes.ts`
+  - Also exported `generateCompoundPalettes(count = 30)` and `generateAccentedAnalogousPalettes(count = 30)` with 30 unique name prefixes each (seeds 68000 / 69000).
+
+- **Core Palette Generator Recipes**: Added `compound` (baseSeed 26000) and `accented-analogous` (baseSeed 27000) category recipes plus generation branches.
+  - Path: `src/utils/paletteGenerator.ts`
+
+- **Curated Library Integration**: Imported the two new generators, created `compoundPalettes` and `accentedAnalogousPalettes` arrays (30 each), merged into `allPalettes`, added category pills with gradients, and added category-id filter branches for accurate counts.
+  - Path: `src/components/ui/curated-palettes.tsx`
+  - Important code:
+    ```typescript
+    import { generateAllHarmonyPalettes, generateCompoundPalettes, generateAccentedAnalogousPalettes } from '../../utils/harmonyPalettes';
+    const compoundPalettes = generateCompoundPalettes(30);
+    const accentedAnalogousPalettes = generateAccentedAnalogousPalettes(30);
+    ```
+
+- **Logo Size + Glow**: Enlarged logos and added Tailwind `drop-shadow` glows in three locations.
+  - Paths: `src/components/LandingPage.tsx` (hero, `w-44 h-44`, white glow), `src/components/ColorPaletteGenerator.tsx` (header, `w-20 h-20`, teal glow), `src/components/ui/footer.tsx` (footer, `w-20 h-20`, white glow)
+  - Important code:
+    ```tsx
+    className="w-44 h-44 transition-transform hover:scale-105 drop-shadow-[0_0_28px_rgba(255,255,255,0.45)]"
+    ```
+
+- **Kulay.ca Attribution**: Added "Palette data acknowledged to Kulay Canada" with a green inline link (`https://kulay.ca/?=colourpalettes`) to both footer variants (compact and full), reusing the existing contrast-verified color system.
+  - Path: `src/components/ui/footer.tsx`
+  - Important code:
+    ```tsx
+    const inlineLinkKulay = 'text-green-300 hover:text-green-200 underline underline-offset-2 transition-colors';
+    ```
+
+- **Version Bump**: Updated from `1.6.0` to `1.7.0`.
+  - Paths: `package.json`, `src/components/ui/footer.tsx` (both variants).
+
+- **Public Changelog Entry**: Added v1.7.0 section to the public changelog page (appended, prior entries preserved). Public copy omits paths and file names.
+  - Path: `src/pages/Changelog.tsx`
+
+- **RSS Feed Update**: Added v1.7.0 item to both feed files and refreshed `lastBuildDate` to Dec 4, 2026. Description bullets match the public changelog page.
+  - Paths: `public/changelog/rss.xml`, `public/changelog/rss`
+
+- **Sitemap and Robots Refresh**: Updated `lastmod` dates to 2026-12-04 and version comments to 1.7.0.
+  - Paths: `public/sitemap.xml`, `public/robots.txt`
+
+- **LLMs.txt Update**: Updated version to 1.7.0 and expanded the harmony types list to include compound and accented-analogous.
+  - Path: `public/llms.txt`
+
+### Files Modified
+- `package.json`
+- `CHANGELOG.md`
+- `src/types/color.ts`
+- `src/utils/colorUtils.ts`
+- `src/utils/harmonyPalettes.ts`
+- `src/utils/paletteGenerator.ts`
+- `src/constants/colorData.ts`
+- `src/components/ui/harmony-selector.tsx`
+- `src/components/ui/curated-palettes.tsx`
+- `src/components/ui/footer.tsx`
+- `src/components/ColorPaletteGenerator.tsx`
+- `src/components/LandingPage.tsx`
+- `src/pages/Changelog.tsx`
+- `public/sitemap.xml`
+- `public/robots.txt`
+- `public/changelog/rss.xml`
+- `public/changelog/rss`
+- `public/llms.txt`
+- `README.md`
+
+### Build Verification
+- `npm run build` passes successfully with no errors.
+- 1619 modules transformed.
+
 ## v1.6.0 - October 5, 2026
 ### Checkpoint Scope
 - **Release Type**: Minor feature release — added per-palette view counter with Supabase persistence.

@@ -17,7 +17,7 @@
 
   <p>
     <a href="https://colourpalettes.techhive.net/changelog">
-      <img src="https://img.shields.io/badge/Version-1.6.0-blueviolet?style=for-the-badge&logo=appveyor" alt="Version 1.6.0" />
+      <img src="https://img.shields.io/badge/Version-1.7.0-blueviolet?style=for-the-badge&logo=appveyor" alt="Version 1.7.0" />
     </a>
     <img src="https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
     <img src="https://img.shields.io/badge/TypeScript-5.5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -32,7 +32,7 @@
 
 ## Overview
 
-Color Palette Generator is a full-featured, browser-based tool that helps designers, developers, and brand builders create usable color palettes backed by color theory. It combines deterministic harmony generation, real-time accessibility checks, color blindness simulation, and a curated library of over **8,400 palettes** across **28 categories**.
+Color Palette Generator is a full-featured, browser-based tool that helps designers, developers, and brand builders create usable color palettes backed by color theory. It combines deterministic harmony generation, real-time accessibility checks, color blindness simulation, and a curated library of over **8,400 palettes** across **30 categories**.
 
 Whether you need a quick triadic scheme for a landing page or want to browse hundreds of curated seasonal palettes for inspiration, the tool provides both generative and exploratory workflows.
 
@@ -41,7 +41,7 @@ Whether you need a quick triadic scheme for a landing page or want to browse hun
 ## Features
 
 ### Harmony-Based Generation
-Generate palettes using seven established color harmony patterns:
+Generate palettes using nine established color harmony patterns:
 
 | Harmony | Description |
 |---|---|
@@ -52,6 +52,8 @@ Generate palettes using seven established color harmony patterns:
 | **Triadic** | Three evenly spaced hues for vibrant balance |
 | **Tetradic** | Four hues forming a rectangle on the color wheel |
 | **Square** | Four hues at 90-degree intervals for rich, balanced schemes |
+| **Compound** | A base hue, its complement, and two neighbors of that complement for rich, natural contrast |
+| **Accented Analogous** | Calm neighboring hues lifted by one bold opposite accent |
 
 ### Accessibility-First Design
 - **Contrast checking** with WCAG-aware pass/fail indicators for text readability
@@ -59,7 +61,7 @@ Generate palettes using seven established color harmony patterns:
 - Real-time visual feedback so you can adjust palettes before shipping
 
 ### Curated Palette Library
-- **8,425+ hand-crafted and algorithmically generated palettes** across 28 categories
+- **8,425+ hand-crafted and algorithmically generated palettes** across 30 categories
 - Categories include seasonal (Halloween, St. Patrick's Day, Summer Vibes), tonal (Blues & Teals, Greens & Nature, Purples & Violets), stylistic (Vibrant & Neon, Pastels & Soft, Techno & Synth), and structural (Complementary, Triadic, Square, Tetradic)
 - **Top Picks of the Day** surfaced on the landing page
 - Palette view tracking powered by Supabase to highlight popular picks
@@ -157,7 +159,7 @@ src/
 
 ## Palette Categories
 
-The curated library spans 28 categories with counts maintained in `src/constants/colorData.ts`:
+The curated library spans 30 categories with counts maintained in `src/constants/colorData.ts`:
 
 | Category | Count |
 |---|---|
@@ -189,12 +191,14 @@ The curated library spans 28 categories with counts maintained in `src/constants
 | Spring Clean | 269 |
 | Techno & Synth | 289 |
 | Monochromatic | 150 |
+| Compound | 180 |
+| Accented Analogous | 180 |
 
 ---
 
 ## Latest Update
 
-**v1.6.0** — Expanded the curated palette library to over 8,400 palettes across 28 categories. Each of the 7 harmony types now generates 150 unique palettes (up from 50), adding 700 new harmony-based palettes. Also includes a palette view counter that tracks popularity and surfaces trending palettes.
+**v1.7.0** — Expanded the color theory engine to 9 harmony types with the addition of Compound and Accented Analogous harmonies, plus 60 new curated palettes (30 per type) with dedicated browse filters. Also includes a larger, glowing logo treatment and Kulay Canada attribution in the footer.
 
 See the full [public changelog](https://colourpalettes.techhive.net/changelog) for the complete update history.
 
