@@ -42,6 +42,7 @@ export const Footer: React.FC<FooterProps> = ({ variant = 'full', className = ''
   const linkClasses = 'text-gray-200 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:rounded';
   const inlineLinkAuthor    = 'text-blue-300   hover:text-blue-200   underline underline-offset-2 transition-colors';
   const inlineLinkChangelog = 'text-purple-300 hover:text-purple-200 underline underline-offset-2 transition-colors';
+  const inlineLinkKulay     = 'text-green-300  hover:text-green-200  underline underline-offset-2 transition-colors';
 
   if (variant === 'compact') {
     return (
@@ -87,6 +88,17 @@ export const Footer: React.FC<FooterProps> = ({ variant = 'full', className = ''
               </a>
               )
             </div>
+            <p className={`text-xs ${mutedText} mt-2`}>
+              Palette data acknowledged to{' '}
+              <a
+                href="https://kulay.ca/?=colourpalettes"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={inlineLinkKulay}
+              >
+                Kulay Canada
+              </a>
+            </p>
           </div>
         </div>
       </footer>
@@ -172,6 +184,18 @@ export const Footer: React.FC<FooterProps> = ({ variant = 'full', className = ''
 
           <p className={`text-sm ${mutedText}`}>
             © 2026 Color Palette Generator <a href="/changelog" className="hover:text-white underline underline-offset-2 transition-colors">v1.6.0</a> (<a href="/changelog" className="hover:text-white underline underline-offset-2 transition-colors">Changelog</a>). Made with ❤️ for designers and developers.
+          </p>
+
+          <p className={`text-xs ${mutedText} mt-3`}>
+            Palette data acknowledged to{' '}
+            <a
+              href="https://kulay.ca/?=colourpalettes"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={inlineLinkKulay}
+            >
+              Kulay Canada
+            </a>
           </p>
         </div>
       </div>
