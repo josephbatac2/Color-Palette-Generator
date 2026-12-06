@@ -64,6 +64,24 @@ const harmonies: { value: ColorHarmony; label: string; description: string; icon
     description: 'Neighboring colors with one opposite accent for a calm palette with a bold pop',
     icon: '●◐',
   },
+  {
+    value: 'dyadic',
+    label: 'Dyadic',
+    description: 'Two hues just a few steps apart on the wheel for a tight, subtle pairing',
+    icon: '●●',
+  },
+  {
+    value: 'tonal',
+    label: 'Tonal',
+    description: 'Different hues sharing the same lightness for a muted, sophisticated feel',
+    icon: '◎◎◎',
+  },
+  {
+    value: 'polychromatic',
+    label: 'Polychromatic',
+    description: 'Five hues scattered across the wheel for playful, eclectic energy',
+    icon: '✦✦✦',
+  },
 ];
 
 export const HarmonySelector: React.FC<HarmonySelectorProps> = ({

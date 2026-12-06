@@ -7,7 +7,7 @@ import { PaletteLightbox } from './palette-lightbox';
 import { ScrollArea } from './scroll-area';
 import { Palette, Eye } from 'lucide-react';
 import { generateAllPalettes } from '../../utils/paletteGenerator';
-import { generateAllHarmonyPalettes, generateCompoundPalettes, generateAccentedAnalogousPalettes } from '../../utils/harmonyPalettes';
+import { generateAllHarmonyPalettes, generateCompoundPalettes, generateAccentedAnalogousPalettes, generateDyadicPalettes, generateTonalPalettes, generatePolychromaticPalettes } from '../../utils/harmonyPalettes';
 import { Badge } from './badge';
 import { usePaletteViews, makePaletteKey } from '../../hooks/usePaletteViews';
 
@@ -197,6 +197,24 @@ const categories = [
     name: 'Accented Analogous',
     color: 'linear-gradient(135deg, #38ada9 0%, #786fa6 50%, #e55039 100%)',
     textColor: 'text-white'
+  },
+  {
+    id: 'dyadic',
+    name: 'Dyadic',
+    color: 'linear-gradient(135deg, #f78fb3 0%, #f5cd79 100%)',
+    textColor: 'text-black'
+  },
+  {
+    id: 'tonal',
+    name: 'Tonal',
+    color: 'linear-gradient(135deg, #a4b0be 0%, #747d8c 50%, #dfe4ea 100%)',
+    textColor: 'text-white'
+  },
+  {
+    id: 'polychromatic',
+    name: 'Polychromatic',
+    color: 'linear-gradient(135deg, #ff6b6b 0%, #feca57 33%, #48dbfb 66%, #ff9ff3 100%)',
+    textColor: 'text-black'
   }
 ];
 
@@ -63026,7 +63044,10 @@ const generatedPalettes = generateAllPalettes(85);
 const harmonyPalettes = generateAllHarmonyPalettes(150);
 const compoundPalettes = generateCompoundPalettes(30);
 const accentedAnalogousPalettes = generateAccentedAnalogousPalettes(30);
-const allPalettes = [...curatedPalettes, ...complementaryPalettes, ...holidayPalettes, ...blackswhitesPalettes, ...analogousPalettes, ...tealorangePalettes, ...triadicPalettes, ...analogousSchemePalettes, ...splitComplementaryPalettes, ...tetradicPalettes, ...squarePalettes, ...valentinesPalettes, ...mothersDayPalettes, ...stpatricksPalettes, ...fathersDayPalettes, ...summerVibesPalettes, ...springCleanPalettes, ...technoSynthPalettes, ...newAdditionPalettes, ...compoundPalettes, ...accentedAnalogousPalettes, ...harmonyPalettes, ...generatedPalettes];
+const dyadicPalettes = generateDyadicPalettes(20);
+const tonalPalettes = generateTonalPalettes(20);
+const polychromaticPalettes = generatePolychromaticPalettes(20);
+const allPalettes = [...curatedPalettes, ...complementaryPalettes, ...holidayPalettes, ...blackswhitesPalettes, ...analogousPalettes, ...tealorangePalettes, ...triadicPalettes, ...analogousSchemePalettes, ...splitComplementaryPalettes, ...tetradicPalettes, ...squarePalettes, ...valentinesPalettes, ...mothersDayPalettes, ...stpatricksPalettes, ...fathersDayPalettes, ...summerVibesPalettes, ...springCleanPalettes, ...technoSynthPalettes, ...newAdditionPalettes, ...compoundPalettes, ...accentedAnalogousPalettes, ...dyadicPalettes, ...tonalPalettes, ...polychromaticPalettes, ...harmonyPalettes, ...generatedPalettes];
 
 export const CuratedPalettes: React.FC<CuratedPalettesProps> = ({
   onPaletteSelect,
@@ -63147,6 +63168,9 @@ export const CuratedPalettes: React.FC<CuratedPalettesProps> = ({
                       if (category.id === 'monochromatic') return palette.category === 'monochromatic';
                       if (category.id === 'compound') return palette.category === 'compound';
                       if (category.id === 'accented-analogous') return palette.category === 'accented-analogous';
+                      if (category.id === 'dyadic') return palette.category === 'dyadic';
+                      if (category.id === 'tonal') return palette.category === 'tonal';
+                      if (category.id === 'polychromatic') return palette.category === 'polychromatic';
                       return false;
                     }).length;
                     return count;

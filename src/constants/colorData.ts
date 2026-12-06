@@ -53,7 +53,10 @@ export const HARMONY_TYPES: HarmonyType[] = [
   { name: "Tetradic", type: "tetradic" },
   { name: "Square", type: "square" },
   { name: "Compound", type: "compound" },
-  { name: "Accented Analogous", type: "accented-analogous" }
+  { name: "Accented Analogous", type: "accented-analogous" },
+  { name: "Dyadic", type: "dyadic" },
+  { name: "Tonal", type: "tonal" },
+  { name: "Polychromatic", type: "polychromatic" }
 ];
 
 export const VISION_TYPES: VisionType[] = [

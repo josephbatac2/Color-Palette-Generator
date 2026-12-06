@@ -31,7 +31,10 @@ type HarmonyType =
   | 'tetradic'
   | 'square'
   | 'compound'
-  | 'accented-analogous';
+  | 'accented-analogous'
+  | 'dyadic'
+  | 'tonal'
+  | 'polychromatic';
 
 interface HarmonyRecipe {
   type: HarmonyType;
@@ -114,6 +117,30 @@ const recipes: HarmonyRecipe[] = [
     hueRange: [0, 360],
     satRange: [45, 90],
     lightRange: [30, 80],
+  },
+  {
+    type: 'dyadic',
+    baseSeed: 60000,
+    namePrefixes: ['Dyad', 'Pair', 'Twin', 'Duette', 'Doublet', 'Echo'],
+    hueRange: [0, 360],
+    satRange: [45, 85],
+    lightRange: [30, 80],
+  },
+  {
+    type: 'tonal',
+    baseSeed: 61000,
+    namePrefixes: ['Tonal', 'Muted', 'Sage', 'Fog', 'Heather', 'Dusk'],
+    hueRange: [0, 360],
+    satRange: [15, 40],
+    lightRange: [45, 65],
+  },
+  {
+    type: 'polychromatic',
+    baseSeed: 62000,
+    namePrefixes: ['Poly', 'Kaleido', 'Confetti', 'Carnival', 'Mosaic', 'Prisma'],
+    hueRange: [0, 360],
+    satRange: [50, 90],
+    lightRange: [35, 75],
   },
 ];
 
@@ -233,6 +260,33 @@ function generateHarmonyPalette(recipe: HarmonyRecipe, index: number): HarmonyPa
       const l = lerp(recipe.lightRange[1], recipe.lightRange[0], i / 4);
       colors.push(ColorUtils.createColor(hues[i], s, l));
     }
+  } else if (recipe.type === 'dyadic') {
+    const gap = 15 + rng() * 15;
+    const direction = rng() > 0.5 ? 1 : -1;
+    const h2 = wrapHue(baseHue + direction * gap);
+    const hues = [baseHue, h2, baseHue, h2, baseHue];
+    for (let i = 0; i < 5; i++) {
+      const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
+      const l = lerp(recipe.lightRange[1], recipe.lightRange[0], i / 4);
+      colors.push(ColorUtils.createColor(hues[i], s, l));
+    }
+  } else if (recipe.type === 'tonal') {
+    const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
+    const l = lerp(recipe.lightRange[0], recipe.lightRange[1], rng());
+    for (let i = 0; i < 5; i++) {
+      const h = wrapHue(baseHue + i * (300 / 5));
+      colors.push(ColorUtils.createColor(h, s, l));
+    }
+  } else if (recipe.type === 'polychromatic') {
+    const hues: number[] = [baseHue];
+    for (let i = 1; i < 5; i++) {
+      hues.push(wrapHue(baseHue + rng() * 360));
+    }
+    for (let i = 0; i < 5; i++) {
+      const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
+      const l = lerp(recipe.lightRange[0], recipe.lightRange[1], rng());
+      colors.push(ColorUtils.createColor(hues[i], s, l));
+    }
   }
 
   return {
@@ -296,6 +350,57 @@ export function generateAccentedAnalogousPalettes(count = 30): HarmonyPalette[] 
     hueRange: [0, 360],
     satRange: [45, 90],
     lightRange: [30, 80],
+  };
+  return Array.from({ length: count }, (_, i) => generateHarmonyPalette(recipe, i));
+}
+
+const dyadicNames = [
+  'Duet', 'Echo', 'Twin', 'Pair', 'Doublet', 'Brace', 'Couple', 'Match', 'Mirror', 'Fellow',
+  'Counterpart', 'Tandem', 'Ally', 'Partner', 'Chorus', 'Duo', 'Twin-Spark', 'Kin', 'Sync', 'Twain',
+];
+
+const tonalNames = [
+  'Sage', 'Fog', 'Heather', 'Dusk', 'Mist', 'Clay', 'Willow', 'Stone', 'Oat', 'Linen',
+  'Moss', 'Smoke', 'Taupe', 'Fawn', 'Eucalypt', 'Putty', 'Mushroom', 'Slate', 'Driftwood', 'Ashen',
+];
+
+const polychromaticNames = [
+  'Kaleido', 'Confetti', 'Carnival', 'Mosaic', 'Fiesta', 'Jubilee', 'Mashup', 'Patchwork', 'Sampler', 'Collage',
+  'Medley', 'Melange', 'Potpourri', 'Rainbow-Riot', 'Colorwash', 'Spectrum-Splash', 'Chaos', 'Fireworks', 'Parade', 'Jamboree',
+];
+
+export function generateDyadicPalettes(count = 20): HarmonyPalette[] {
+  const recipe: HarmonyRecipe = {
+    type: 'dyadic',
+    baseSeed: 70000,
+    namePrefixes: dyadicNames,
+    hueRange: [0, 360],
+    satRange: [45, 85],
+    lightRange: [30, 80],
+  };
+  return Array.from({ length: count }, (_, i) => generateHarmonyPalette(recipe, i));
+}
+
+export function generateTonalPalettes(count = 20): HarmonyPalette[] {
+  const recipe: HarmonyRecipe = {
+    type: 'tonal',
+    baseSeed: 71000,
+    namePrefixes: tonalNames,
+    hueRange: [0, 360],
+    satRange: [15, 40],
+    lightRange: [45, 65],
+  };
+  return Array.from({ length: count }, (_, i) => generateHarmonyPalette(recipe, i));
+}
+
+export function generatePolychromaticPalettes(count = 20): HarmonyPalette[] {
+  const recipe: HarmonyRecipe = {
+    type: 'polychromatic',
+    baseSeed: 72000,
+    namePrefixes: polychromaticNames,
+    hueRange: [0, 360],
+    satRange: [50, 90],
+    lightRange: [35, 75],
   };
   return Array.from({ length: count }, (_, i) => generateHarmonyPalette(recipe, i));
 }

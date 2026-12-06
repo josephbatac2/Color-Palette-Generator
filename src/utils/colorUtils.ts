@@ -218,6 +218,33 @@ export class ColorUtils {
         colors.push(this.createColor(h, s, Math.max(10, l - 20)));
         break;
       }
+
+      case 'dyadic': {
+        const h1 = (h + 20) % 360;
+        colors.push(this.createColor(h1, s, l));
+        colors.push(this.createColor(h, s, Math.max(10, l - 15)));
+        colors.push(this.createColor(h1, s, Math.min(90, l + 10)));
+        colors.push(this.createColor(h, s, Math.min(90, l + 15)));
+        break;
+      }
+
+      case 'tonal': {
+        for (let i = 1; i < 5; i++) {
+          const newH = (h + i * 75) % 360;
+          colors.push(this.createColor(newH, s, l));
+        }
+        break;
+      }
+
+      case 'polychromatic': {
+        const offsets = [72, 160, 235, 310];
+        for (let i = 0; i < 4; i++) {
+          const newH = (h + offsets[i]) % 360;
+          const newL = i % 2 === 0 ? Math.min(90, l + 10) : Math.max(10, l - 10);
+          colors.push(this.createColor(newH, s, newL));
+        }
+        break;
+      }
     }
 
     return colors;

@@ -46,6 +46,9 @@ const recipes: CategoryRecipe[] = [
   { categoryId: 'square', baseSeed: 18000, namePrefixes: ['Square', 'Diamond', 'Right-Angle', 'Cardinal', 'Four-Point', 'Quadra'], hueRange: [0, 360], hueSpan: 0, satRange: [50, 85], lightRange: [35, 70], mono: false },
   { categoryId: 'compound', baseSeed: 26000, namePrefixes: ['Compound', 'Alloy', 'Fusion', 'Twist', 'Tandem', 'Blend-Pair'], hueRange: [0, 360], hueSpan: 0, satRange: [45, 85], lightRange: [35, 75], mono: false },
   { categoryId: 'accented-analogous', baseSeed: 27000, namePrefixes: ['Accent', 'Pop', 'Highlight', 'Spark', 'Emphasis', 'Beacon'], hueRange: [0, 360], hueSpan: 0, satRange: [45, 90], lightRange: [35, 80], mono: false },
+  { categoryId: 'dyadic', baseSeed: 28000, namePrefixes: ['Duet', 'Echo', 'Twin', 'Pair', 'Doublet', 'Brace'], hueRange: [0, 360], hueSpan: 0, satRange: [45, 85], lightRange: [35, 80], mono: false },
+  { categoryId: 'tonal', baseSeed: 29000, namePrefixes: ['Tonal', 'Muted', 'Sage', 'Fog', 'Heather', 'Dusk'], hueRange: [0, 360], hueSpan: 0, satRange: [15, 40], lightRange: [45, 65], mono: false },
+  { categoryId: 'polychromatic', baseSeed: 30000, namePrefixes: ['Poly', 'Kaleido', 'Confetti', 'Carnival', 'Mosaic', 'Prisma'], hueRange: [0, 360], hueSpan: 0, satRange: [50, 90], lightRange: [35, 75], mono: false },
   { categoryId: 'valentines', baseSeed: 19000, namePrefixes: ['Cupid', 'Heart', 'Romance', 'Adore', 'Devotion', 'Sweetheart'], hueRange: [330, 360], hueSpan: 10, satRange: [50, 95], lightRange: [40, 80], mono: false },
   { categoryId: 'mothersday', baseSeed: 20000, namePrefixes: ['Bloom', 'Nurture', 'Gentle', 'Blossom', 'Tender', 'Petal'], hueRange: [300, 360], hueSpan: 20, satRange: [40, 80], lightRange: [50, 85], mono: false },
   { categoryId: 'stpatricks', baseSeed: 21000, namePrefixes: ['Clover', 'Emerald', 'Lucky', 'Leprechaun', 'Shamrock', 'Gold'], hueRange: [100, 160], hueSpan: 10, satRange: [50, 95], lightRange: [30, 75], mono: false },
@@ -124,6 +127,31 @@ function generatePalette(recipe: CategoryRecipe, index: number): CuratedPalette 
     for (let i = 0; i < 5; i++) {
       const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
       const l = lerp(recipe.lightRange[1], recipe.lightRange[0], i / 4);
+      colors.push(ColorUtils.createColor(hues[i], s, l));
+    }
+  } else if (recipe.categoryId === 'dyadic') {
+    const h2 = wrapHue(baseHue + 20);
+    const hues = [baseHue, h2, baseHue, h2, baseHue];
+    for (let i = 0; i < 5; i++) {
+      const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
+      const l = lerp(recipe.lightRange[1], recipe.lightRange[0], i / 4);
+      colors.push(ColorUtils.createColor(hues[i], s, l));
+    }
+  } else if (recipe.categoryId === 'tonal') {
+    const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
+    const l = lerp(recipe.lightRange[0], recipe.lightRange[1], rng());
+    for (let i = 0; i < 5; i++) {
+      const h = wrapHue(baseHue + i * (300 / 5));
+      colors.push(ColorUtils.createColor(h, s, l));
+    }
+  } else if (recipe.categoryId === 'polychromatic') {
+    const hues: number[] = [baseHue];
+    for (let i = 1; i < 5; i++) {
+      hues.push(wrapHue(baseHue + rng() * 360));
+    }
+    for (let i = 0; i < 5; i++) {
+      const s = lerp(recipe.satRange[0], recipe.satRange[1], rng());
+      const l = lerp(recipe.lightRange[0], recipe.lightRange[1], rng());
       colors.push(ColorUtils.createColor(hues[i], s, l));
     }
   } else if (recipe.categoryId === 'tealorange') {

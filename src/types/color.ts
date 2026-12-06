@@ -26,7 +26,10 @@ export type ColorHarmony =
   | 'tetradic'
   | 'square'
   | 'compound'
-  | 'accented-analogous';
+  | 'accented-analogous'
+  | 'dyadic'
+  | 'tonal'
+  | 'polychromatic';
 
 export interface ContrastRatio {
   ratio: number;
