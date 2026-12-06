@@ -66,15 +66,21 @@ export const VISION_TYPES: VisionType[] = [
   { name: "Tritanopia", type: "tritanopia" }
 ];
 
-export const calculateStats = () => {
+export interface StatItem {
+  number: string;
+  label: string;
+  statPath?: string;
+}
+
+export const calculateStats = (): StatItem[] => {
   const totalPalettes = PALETTE_CATEGORIES[0].count;
   const harmonyCount = HARMONY_TYPES.length;
   const visionCount = VISION_TYPES.length;
 
   return [
-    { number: totalPalettes.toString(), label: "Curated Palettes" },
-    { number: harmonyCount.toString(), label: "Harmony Types" },
-    { number: visionCount.toString(), label: "Vision Types" },
+    { number: totalPalettes.toString(), label: "Curated Palettes", statPath: "/curated-palettes" },
+    { number: harmonyCount.toString(), label: "Harmony Types", statPath: "/harmony-types" },
+    { number: visionCount.toString(), label: "Vision Types", statPath: "/vision-types" },
     { number: "100%", label: "Free to Use" }
   ];
 };

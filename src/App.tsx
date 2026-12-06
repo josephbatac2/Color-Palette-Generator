@@ -3,6 +3,7 @@ import { LandingPage } from './components/LandingPage';
 import { ColorPaletteGenerator } from './components/ColorPaletteGenerator';
 import { Changelog } from './pages/Changelog';
 import { ColorConverter } from './pages/ColorConverter';
+import { CuratedPalettesInfo, HarmonyTypesInfo, VisionTypesInfo } from './pages/StatInfoPages';
 import { BackToTop } from './components/ui/back-to-top';
 
 function App() {
@@ -41,6 +42,39 @@ function App() {
         />
         <BackToTop />
       </>
+    );
+  }
+
+  if (currentPath === '/curated-palettes') {
+    return (
+      <CuratedPalettesInfo
+        onBack={() => {
+          window.history.pushState({}, '', '/');
+          setCurrentPath('/');
+        }}
+      />
+    );
+  }
+
+  if (currentPath === '/harmony-types') {
+    return (
+      <HarmonyTypesInfo
+        onBack={() => {
+          window.history.pushState({}, '', '/');
+          setCurrentPath('/');
+        }}
+      />
+    );
+  }
+
+  if (currentPath === '/vision-types') {
+    return (
+      <VisionTypesInfo
+        onBack={() => {
+          window.history.pushState({}, '', '/');
+          setCurrentPath('/');
+        }}
+      />
     );
   }
 

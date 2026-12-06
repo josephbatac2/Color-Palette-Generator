@@ -332,15 +332,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
 
           {/* Hero Stats */}
           <div className="w-full max-w-2xl grid grid-cols-4 gap-6 mb-8">
-            {stats.map((stat, index) => (
-              <div
-                key={index}
-                className="flex flex-col items-center"
-              >
-                <span className="text-4xl md:text-5xl font-bold text-white tracking-tight">{stat.number}</span>
-                <span className="text-xs md:text-sm text-gray-400 mt-2 leading-tight text-center">{stat.label}</span>
-              </div>
-            ))}
+            {stats.map((stat, index) => {
+              const path = stat.statPath;
+              const content = (
+                <>
+                  <span className="text-4xl md:text-5xl font-bold text-white tracking-tight">{stat.number}</span>
+                  <span className="text-xs md:text-sm text-gray-400 mt-2 leading-tight text-center">{stat.label}</span>
+                </>
+              );
+              return path ? (
+                <button
+                  key={index}
+                  onClick={() => {
+                    window.history.pushState({}, '', path);
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }}
+                  className="flex flex-col items-center rounded-2xl px-2 py-3 -my-3 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  aria-label={`Learn about ${stat.label}`}
+                >
+                  {content}
+                </button>
+              ) : (
+                <div key={index} className="flex flex-col items-center">{content}</div>
+              );
+            })}
           </div>
 
           {/* Band rotation indicator */}
@@ -476,12 +491,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted }) => {
       <section className="relative z-10 backdrop-blur-xl bg-gradient-to-br from-gray-900 to-gray-800 border-y border-gray-700">
         <div className="container mx-auto px-6 py-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-5xl md:text-6xl font-bold mb-3 text-white tracking-tight">{stat.number}</div>
-                <div className="text-sm md:text-base text-gray-400">{stat.label}</div>
-              </div>
-            ))}
+            {stats.map((stat, index) => {
+              const path = stat.statPath;
+              const content = (
+                <>
+                  <div className="text-5xl md:text-6xl font-bold mb-3 text-white tracking-tight">{stat.number}</div>
+                  <div className="text-sm md:text-base text-gray-400">{stat.label}</div>
+                </>
+              );
+              return path ? (
+                <button
+                  key={index}
+                  onClick={() => {
+                    window.history.pushState({}, '', path);
+                    window.dispatchEvent(new PopStateEvent('popstate'));
+                  }}
+                  className="text-center rounded-2xl p-4 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  aria-label={`Learn about ${stat.label}`}
+                >
+                  {content}
+                </button>
+              ) : (
+                <div key={index} className="text-center">{content}</div>
+              );
+            })}
           </div>
         </div>
       </section>
