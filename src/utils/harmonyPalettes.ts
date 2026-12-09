@@ -404,3 +404,45 @@ export function generatePolychromaticPalettes(count = 20): HarmonyPalette[] {
   };
   return Array.from({ length: count }, (_, i) => generateHarmonyPalette(recipe, i));
 }
+
+const radicalNames: Record<HarmonyType, string[]> = {
+  monochromatic: ['Inkwell', 'Blueprint', 'Sepia', 'Ember', 'Pine', 'Aubergine', 'Denim', 'Terracotta', 'Petrol', 'Wine-Dark', 'Moss', 'Charcoal-Rose', 'Indigo-Night', 'Claypot', 'Sapphire-Dive', 'Rust', 'Deep-Sea', 'Cocoa', 'Fern-Dark', 'Slate-Blue'],
+  'analogous-scheme': ['Sunrise-Gradient', 'Reef-Drift', 'Meadow-Flow', 'Dusk-Sweep', 'Lagoon-Slide', 'Autumn-Cascade', 'Dawn-Ribbon', 'Tide-Shift', 'Moor-Walk', 'Petal-Trail', 'Ember-Fade', 'Glacier-Slide', 'Orchard-Sweep', 'Canyon-Flow', 'Iris-Fall', 'Mango-Ripple', 'Frost-Fade', 'Olive-Wave', 'Bloom-Run', 'Sable-Shift'],
+  complementary: ['Fire-and-Ice', 'Voltage', 'Magma-Frost', 'Citrus-Splash', 'Royal-Duel', 'Sun-Versus-Moon', 'Teal-Strike', 'Crimson-Sage', 'Nova', 'Punch-Bowl', 'Battle-Line', 'Jolt', 'Storm-Front', 'Fission', 'Duel-Tone', 'Shockwave', 'Crossfire', 'Flare-Up', 'Showdown', 'Clash'],
+  'split-complementary': ['Trident', 'Trifecta', 'Tripwire', 'Traverse', 'Triptych', 'Trivium', 'Mercury', 'Vantage', 'Wishbone', 'Slingshot', 'Three-Way', 'Tripod', 'Trilemma', 'Y-Marker', 'Forklight', 'Trivex', 'Triwave', 'Triform', 'Triplicity', 'Thricewise'],
+  triadic: ['Carousel', 'Pinwheel', 'Tricolor', 'Bermuda', 'Tricycle', 'Trance', 'Triumph', 'Threefold', 'Trellis', 'Triage', 'Trio-Bright', 'Trixie', 'Triple-Threat', 'Triassic', 'Triumvirate', 'Tres-Chic', 'Trio-Max', 'Tri-Beam', 'Trekant', 'Triple-Crown'],
+  tetradic: ['Crosswind', 'Quadraphonic', 'X-Frame', 'Quadrant', 'Quartetto', 'Four-Corner', 'Quadrille', 'Crossfade', 'Quorum', 'Xylophone', 'Quadruplex', 'Quadra', 'Cross-Current', 'Quasar', 'Quartz', 'Quadrata', 'Quench', 'Quarterback', 'Quill', 'Quadrum'],
+  square: ['Gridiron', 'City-Block', 'Chessboard', 'Windowpane', 'Plaza', 'Checkers', 'Tilework', 'Masonry', 'Gridline', 'Boxcar', 'Fairground', 'Piazza', 'Cortex', 'Framework', 'Lattice', 'Boxseat', 'Gridlock', 'Cornerstone', 'Foursquare', 'Quad-Square'],
+  compound: ['Synapse', 'Bridgehead', 'Crosswalk', 'Interlock', 'Meshwork', 'Counterweight', 'Overpass', 'Gearbox', 'Ballast', 'Coupler', 'Freewheel', 'Derailleur', 'Gasket', 'Camshaft', 'Gusset', 'Clevis', 'Spline', 'Pinion-Rack', 'Sprocket-X', 'Torque-X'],
+  'accented-analogous': ['Zinger', 'Kickstand', 'Highlighter', 'Exclaim', 'Umami', 'Spike', 'Oomph', 'Pizazz', 'Sparkler', 'Zest-Plus', 'Tangent', 'Hot-Button', 'Finale', 'Coda', 'Bravo', 'Ovation', 'Encore', 'Curtain-Call', 'Basil-Plus', 'Mic-Drop'],
+  dyadic: ['Gemini', 'Doppel', 'Twin-Flame', 'Double-Take', 'Two-Step', 'Copycat', 'Sidekick', 'Deuce', 'Twosome', 'Duad', 'Dual-Tone', 'Second-Fiddle', 'Ditto', 'Parallax', 'Dynamic-Duo', 'Binary', 'Dimer', 'Echo-Pair', 'Matchstick', 'Duo-Sonata'],
+  tonal: ['Pebble', 'Sandstone', 'Lichen', 'Dove', 'Dusty-Rose', 'Greige', 'Bone', 'Flax', 'Sisal', 'Jute', 'Cork', 'Hemp', 'Raw-Umber', 'Foggy-Dawn', 'Muted-Mauve', 'Soft-Coal', 'Whisper-Grey', 'Weathered', 'Mole', 'Oyster'],
+  polychromatic: ['Hullabaloo', 'Pandemonium', 'Mardi-Gras', 'Holi', 'Paisley', 'Bazaar', 'Jambalaya', 'Goulash', 'Sampler-Platter', 'Tutti-Frutti', 'Acid-Bloom', 'Neon-Soup', 'Clash-Mash', 'Fracture', 'Prism-Spill', 'Chromatic-Bloom', 'Disco', 'Rave', 'Kerfuffle', 'Hootenanny'],
+};
+
+const radicalVariants: { sat: [number, number]; light: [number, number] }[] = [
+  { sat: [70, 95], light: [20, 45] },
+  { sat: [25, 55], light: [70, 92] },
+  { sat: [15, 40], light: [20, 45] },
+  { sat: [60, 90], light: [40, 60] },
+  { sat: [45, 75], light: [60, 85] },
+];
+
+export function generateRadicalHarmonyPalettes(countPerType = 20): HarmonyPalette[] {
+  const all: HarmonyPalette[] = [];
+  for (const base of recipes) {
+    const names = radicalNames[base.type];
+    for (let i = 0; i < countPerType; i++) {
+      const variant = radicalVariants[i % radicalVariants.length];
+      const recipe: HarmonyRecipe = {
+        ...base,
+        baseSeed: base.baseSeed + 400000,
+        namePrefixes: names,
+        satRange: variant.sat,
+        lightRange: variant.light,
+      };
+      all.push(generateHarmonyPalette(recipe, i));
+    }
+  }
+  return all;
+}

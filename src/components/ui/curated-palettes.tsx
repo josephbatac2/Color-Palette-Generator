@@ -7,7 +7,7 @@ import { PaletteLightbox } from './palette-lightbox';
 import { ScrollArea } from './scroll-area';
 import { Palette, Eye } from 'lucide-react';
 import { generateAllPalettes } from '../../utils/paletteGenerator';
-import { generateAllHarmonyPalettes, generateCompoundPalettes, generateAccentedAnalogousPalettes, generateDyadicPalettes, generateTonalPalettes, generatePolychromaticPalettes } from '../../utils/harmonyPalettes';
+import { generateAllHarmonyPalettes, generateRadicalHarmonyPalettes } from '../../utils/harmonyPalettes';
 import { Badge } from './badge';
 import { usePaletteViews, makePaletteKey } from '../../hooks/usePaletteViews';
 
@@ -63047,7 +63047,8 @@ const accentedAnalogousPalettes = generateAccentedAnalogousPalettes(30);
 const dyadicPalettes = generateDyadicPalettes(20);
 const tonalPalettes = generateTonalPalettes(20);
 const polychromaticPalettes = generatePolychromaticPalettes(20);
-const allPalettes = [...curatedPalettes, ...complementaryPalettes, ...holidayPalettes, ...blackswhitesPalettes, ...analogousPalettes, ...tealorangePalettes, ...triadicPalettes, ...analogousSchemePalettes, ...splitComplementaryPalettes, ...tetradicPalettes, ...squarePalettes, ...valentinesPalettes, ...mothersDayPalettes, ...stpatricksPalettes, ...fathersDayPalettes, ...summerVibesPalettes, ...springCleanPalettes, ...technoSynthPalettes, ...newAdditionPalettes, ...compoundPalettes, ...accentedAnalogousPalettes, ...dyadicPalettes, ...tonalPalettes, ...polychromaticPalettes, ...harmonyPalettes, ...generatedPalettes];
+const radicalHarmonyPalettes = generateRadicalHarmonyPalettes(20);
+const allPalettes = [...curatedPalettes, ...complementaryPalettes, ...holidayPalettes, ...blackswhitesPalettes, ...analogousPalettes, ...tealorangePalettes, ...triadicPalettes, ...analogousSchemePalettes, ...splitComplementaryPalettes, ...tetradicPalettes, ...squarePalettes, ...valentinesPalettes, ...mothersDayPalettes, ...stpatricksPalettes, ...fathersDayPalettes, ...summerVibesPalettes, ...springCleanPalettes, ...technoSynthPalettes, ...newAdditionPalettes, ...compoundPalettes, ...accentedAnalogousPalettes, ...dyadicPalettes, ...tonalPalettes, ...polychromaticPalettes, ...radicalHarmonyPalettes, ...harmonyPalettes, ...generatedPalettes];
 
 export const CuratedPalettes: React.FC<CuratedPalettesProps> = ({
   onPaletteSelect,
