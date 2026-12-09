@@ -7,7 +7,7 @@ import { PaletteLightbox } from './palette-lightbox';
 import { ScrollArea } from './scroll-area';
 import { Palette, Eye } from 'lucide-react';
 import { generateAllPalettes } from '../../utils/paletteGenerator';
-import { generateAllHarmonyPalettes, generateRadicalHarmonyPalettes } from '../../utils/harmonyPalettes';
+import { generateAllHarmonyPalettes, generateRadicalHarmonyPalettes, generateCompoundPalettes, generateAccentedAnalogousPalettes, generateDyadicPalettes, generateTonalPalettes, generatePolychromaticPalettes } from '../../utils/harmonyPalettes';
 import { Badge } from './badge';
 import { usePaletteViews, makePaletteKey } from '../../hooks/usePaletteViews';
 
