@@ -63,7 +63,8 @@ export const VISION_TYPES: VisionType[] = [
   { name: "Normal Vision", type: "normal" },
   { name: "Deuteranopia", type: "deuteranopia" },
   { name: "Protanopia", type: "protanopia" },
-  { name: "Tritanopia", type: "tritanopia" }
+  { name: "Tritanopia", type: "tritanopia" },
+  { name: "Achromatopsia", type: "achromatopsia" }
 ];
 
 export interface StatItem {

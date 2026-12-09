@@ -297,15 +297,23 @@ export const VisionTypesInfo: React.FC<InfoPageProps> = ({ onBack }) => (
                 look pink or gray. Blue-yellow pairs are the ones to watch here.
               </p>
             )}
+            {v.type === 'achromatopsia' && (
+              <p className="text-sm text-gray-300">
+                Complete color blindness — the world is seen entirely in shades of gray, with no hue
+                perception at all. It's very rare, affecting roughly 1 in 30,000 people. Only
+                lightness differences survive, so a palette that still reads clearly in this view is
+                robust for virtually every form of color vision.
+              </p>
+            )}
           </div>
         ))}
       </div>
 
-      <h2 className={sectionTitle}>A note on achromatopsia</h2>
+      <h2 className={sectionTitle}>A note on complete color blindness</h2>
       <p className={bodyText}>
-        Complete color blindness — seeing the world in shades of gray — is extremely rare and is
-        also covered by our conversion engine. If your palette still reads clearly in grayscale,
-        it's robust for virtually every form of color vision.
+        Achromatopsia — seeing the world entirely in shades of gray — is included as a fifth
+        simulation view. If your palette still reads clearly in grayscale, it's robust for
+        virtually every form of color vision.
       </p>
 
       <h2 className={sectionTitle}>Pair it with the accessibility checker</h2>
